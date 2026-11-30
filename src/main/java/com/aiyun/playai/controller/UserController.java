@@ -1,9 +1,7 @@
 package com.aiyun.playai.controller;
 
 import com.aiyun.playai.controller.entity.User;
-import com.aiyun.playai.controller.service.UserService;
 import com.aiyun.playai.controller.serviceImpl.UserServiceImpl;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
