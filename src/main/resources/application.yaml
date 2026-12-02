@@ -4,8 +4,13 @@ server:
     context-path: /ai
 
 spring:
-  autoconfigure:
-    exclude: com.alibaba.druid.spring.boot.autoconfigure.DruidDataSourceAutoConfigure
+  ai:
+    mcp:
+      server:
+        name: play-ai-server
+        version: 1.0.0
+        protocol: STREAMABLE
+        instructions: "玩玩ai"
   application:
     name: PlayAi
   datasource:
