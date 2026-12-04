@@ -6,7 +6,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.0-SNAPSHOT</version>
+    <version>4.1.3</version>
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
   <groupId>com.aiyun</groupId>
@@ -14,19 +14,7 @@
   <version>0.0.1-SNAPSHOT</version>
   <name>PlayAi</name>
   <description>PlayAi</description>
-  <url/>
-  <licenses>
-    <license/>
-  </licenses>
-  <developers>
-    <developer/>
-  </developers>
-  <scm>
-    <connection/>
-    <developerConnection/>
-    <tag/>
-    <url/>
-  </scm>
+
   <properties>
     <java.version>25</java.version>
     <dl4j-master.version>1.0.0-M2.1</dl4j-master.version>
@@ -39,10 +27,11 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <junit.version>5.8.0-M1</junit.version>
     <javacv.version>1.5.5</javacv.version>
-    <djl.version>0.36.0</djl.version>
+    <djl.version>0.40.0</djl.version>
     <langchain4j.version>1.10.0</langchain4j.version>
     <maven.minimum.version>3.3.1</maven.minimum.version>
     <calcite.version>1.41.0</calcite.version>
+    <baomidou.mybatis>3.5.19</baomidou.mybatis>
   </properties>
 
   <repositories>
@@ -73,7 +62,7 @@
       <dependency>
         <groupId>org.springframework.ai</groupId>
         <artifactId>spring-ai-bom</artifactId>
-        <version>2.0.0-M3</version>
+        <version>2.1.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -83,15 +72,33 @@
   <dependencies>
     <dependency>
       <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-web</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter</artifactId>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.ai</groupId>
+      <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.experimental.ai</groupId>
+      <artifactId>spring-ai-agent</artifactId>
+      <version>0.8.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-jdbc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -100,14 +107,40 @@
       <optional>true</optional>
     </dependency>
     <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.clickhouse</groupId>
+      <artifactId>clickhouse-jdbc</artifactId>
+      <version>0.11.2</version>
+      <classifier>all</classifier>
+    </dependency>
+    <dependency>
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
       <optional>true</optional>
     </dependency>
     <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-test</artifactId>
-      <scope>test</scope>
+      <groupId>com.baomidou</groupId>
+      <artifactId>dynamic-datasource-spring-boot4-starter</artifactId>
+      <version>4.6.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+      <version>${baomidou.mybatis}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-jsqlparser</artifactId>
+      <version>${baomidou.mybatis}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.alibaba</groupId>
+      <artifactId>druid-spring-boot-4-starter</artifactId>
+      <version>1.2.28</version>
     </dependency>
     <dependency>
       <groupId>org.nd4j</groupId>
@@ -172,11 +205,6 @@
       <artifactId>jfreechart</artifactId>
       <version>${jfreechart.version}</version>
     </dependency>
-    <dependency>
-      <groupId>org.jfree</groupId>
-      <artifactId>jcommon</artifactId>
-      <version>${jcommon.version}</version>
-    </dependency>
     <!-- Used for downloading data in some of the examples -->
     <dependency>
       <groupId>org.apache.httpcomponents</groupId>
@@ -206,33 +234,11 @@
       <version>${junit.version}</version>
       <scope>test</scope>
     </dependency>
-    <!-- DJL Core API -->
-    <dependency>
-      <groupId>ai.djl</groupId>
-      <artifactId>api</artifactId>
-      <version>${djl.version}</version>
-    </dependency>
     <!-- PyTorch Engine (支持 M3 GPU) -->
-    <dependency>
-      <groupId>ai.djl.pytorch</groupId>
-      <artifactId>pytorch-engine</artifactId>
-      <version>${djl.version}</version>
-    </dependency>
     <dependency>
       <groupId>ai.djl.pytorch</groupId>
       <artifactId>pytorch-jni</artifactId>
       <version>2.5.1-0.32.0</version>
-    </dependency>
-    <!-- 日志支持 -->
-    <dependency>
-      <groupId>org.slf4j</groupId>
-      <artifactId>slf4j-simple</artifactId>
-      <version>2.1.0-alpha1</version>
-    </dependency>
-    <dependency>
-      <groupId>ai.djl.huggingface</groupId>
-      <artifactId>tokenizers</artifactId>
-      <version>${djl.version}</version>
     </dependency>
     <dependency>
       <groupId>com.microsoft.onnxruntime</groupId>
@@ -283,11 +289,6 @@
       <version>1.21.0</version>
     </dependency>
     <dependency>
-      <groupId>com.mysql</groupId>
-      <artifactId>mysql-connector-j</artifactId>
-      <version>8.0.32</version>
-    </dependency>
-    <dependency>
       <groupId>org.apache.commons</groupId>
       <artifactId>commons-dbcp2</artifactId>
       <version>2.14.0</version>
@@ -299,13 +300,6 @@
       <plugin>
         <artifactId>maven-surefire-plugin</artifactId>
         <inherited>true</inherited>
-        <dependencies>
-          <dependency>
-            <groupId>org.apache.maven.surefire</groupId>
-            <artifactId>surefire-junit-platform</artifactId>
-            <version>3.5.5</version>
-          </dependency>
-        </dependencies>
       </plugin>
       <plugin>
         <artifactId>maven-enforcer-plugin</artifactId>
