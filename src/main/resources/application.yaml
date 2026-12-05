@@ -4,6 +4,8 @@ server:
     context-path: /ai
 
 spring:
+  application:
+    name: PlayAi
   ai:
     mcp:
       server:
@@ -11,8 +13,6 @@ spring:
         version: 1.0.0
         protocol: STREAMABLE
         instructions: "玩玩ai"
-  application:
-    name: PlayAi
   datasource:
     druid:
       filter:
