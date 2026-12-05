@@ -75,3 +75,13 @@ mybatis-plus:
   global-config:
     db-config:
       id-type: assign_id
+
+logging:
+  level:
+    root: INFO
+    org.springframework.ai: DEBUG
+    io.modelcontextprotocol: DEBUG
+    com.aiyun.playai.controller.serviceImpl.UserServiceImpl: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
