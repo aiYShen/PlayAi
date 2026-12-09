@@ -20,7 +20,7 @@ public class UserController {
   @GetMapping("/queryAllPg")
   @McpTool(
       name = "get_pg_user_info",
-      description = "查询PG数据库用户信息"
+      description = "查询PG数据库全部用户信息"
   )
   public List<User> queryAllPg(){
     return userServiceImpl.queryAllPg();
@@ -29,7 +29,7 @@ public class UserController {
   @GetMapping("/queryAllCk")
   @McpTool(
       name = "get_ck_user_info",
-      description = "查询CK数据库用户信息"
+      description = "查询CK数据库全部用户信息"
   )
   public List<User> queryAllCk(){
     return userServiceImpl.queryAllCk();
