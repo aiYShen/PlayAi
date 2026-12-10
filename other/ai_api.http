@@ -1,0 +1,116 @@
+### 公共变量配置（需要修改 IP 或 Token 时直接改这里即可）
+@localPlayAiHost = http://localhost:7878
+@lmStudioHost = http://172.20.10.3:1234
+@lmStudioLocalHost = http://localhost:1234
+@lmStudioToken = sk-lm-M3q3d2n1:YYzVwC7ac2pb6LdiTjKR
+
+### 1. OpenAi-generate
+GET {{localPlayAiHost}}/api/ChatController/ai/generate?message=今天是什么日子?
+
+### 2. OpenAi-generateStream
+GET {{localPlayAiHost}}/api/ChatController/ai/generateStream?message=今天是什么日子?
+
+### 3. 列出当前已加载的模型
+# 注：原 Postman 中该请求为 GET，且 disableBodyPruning=true 附带了 raw body；IDEA HTTP Client 中 GET 请求通常不带 Body，如需发送 Body 可取消下方注释
+GET {{lmStudioHost}}/v1/models
+Authorization: Bearer {{lmStudioToken}}
+# Content-Type: application/json
+#
+# {
+#     "model": "google/gemma-3n-e4b",
+#     "messages": [
+#         {
+#             "role": "system",
+#             "content": "Always answer in rhymes. Today is Thursday"
+#         },
+#         {
+#             "role": "user",
+#             "content": "What day is it today?"
+#         }
+#     ],
+#     "temperature": 0.7,
+#     "max_tokens": -1,
+#     "stream": false
+# }
+
+### 4. 获取模型下载状态
+GET {{lmStudioHost}}/api/v1/models/download/status/567575
+Authorization: Bearer {{lmStudioToken}}
+
+### 5. 基于引用的对话管理
+POST {{lmStudioLocalHost}}/api/v1/chat
+Content-Type: application/json
+
+{
+  "model": "gemma-4-e4b-it",
+  "system_prompt": "中文回复.",
+  "input": "你好呀"
+}
+
+### 6. 聊天补全:向模型发送聊天历史以预测下一个助手响应
+POST {{lmStudioHost}}/v1/chat/completions
+Authorization: Bearer {{lmStudioToken}}
+Content-Type: application/json
+
+{
+  "model": "openai_gpt-oss-20b_pruned_reap_10b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "你好"
+    }
+  ],
+  "stream": false,
+  "max_tokens": -1
+}
+
+### 7. 文本补全模式:给定一个提示，预测下一个token
+POST {{lmStudioHost}}/v1/completions
+Authorization: Bearer {{lmStudioToken}}
+Content-Type: application/json
+
+{
+  "prompt": "你好"
+}
+
+### 8. 文本嵌入:为给定的文本输入生成文本嵌入,接受字符串或字符串数组
+POST {{lmStudioHost}}/v1/embeddings
+Authorization: Bearer {{lmStudioToken}}
+Content-Type: application/json
+
+{
+  "model": "openai_gpt-oss-20b_pruned_reap_10b"
+}
+
+### 9. 文本嵌入:为给定的文本输入生成文本嵌入,接受字符串或字符串数组 Copy
+POST {{lmStudioHost}}/v1/completions
+Authorization: Bearer {{lmStudioToken}}
+Content-Type: application/json
+
+{
+  "prompt": "你好"
+}
+
+### 10. 加载带有选项的模型
+POST {{lmStudioHost}}/api/v1/models/load
+Authorization: Bearer {{lmStudioToken}}
+Content-Type: application/json
+
+{
+  "model": "openai_gpt-oss-20b_pruned_reap_10b"
+}
+
+### 11. 下载模型
+POST {{lmStudioHost}}/api/v1/models/download
+Authorization: Bearer {{lmStudioToken}}
+Content-Type: application/json
+
+{
+  "model": "mistralai/mistral-7b-instruct-v0.3"
+}
+
+### 12. queryAllPg
+GET {{localPlayAiHost}}/ai/user/queryAllPg
+
+### 13. queryAllCk
+GET {{localPlayAiHost}}/ai/user/queryAllCk
