@@ -1,0 +1,494 @@
+{
+  "info": {
+    "_postman_id": "bc161ae6-55c6-4189-9f5c-72155ba075f0",
+    "name": "Ai",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "28852990"
+  },
+  "item": [
+    {
+      "name": "OpenAi-generate",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:1001/api/ChatController/ai/generate?message=今天是什么日子?",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "1001",
+          "path": [
+            "api",
+            "ChatController",
+            "ai",
+            "generate"
+          ],
+          "query": [
+            {
+              "key": "message",
+              "value": "今天是什么日子?"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "OpenAi-generateStream",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:1001/api/ChatController/ai/generateStream?message=今天是什么日子?",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "1001",
+          "path": [
+            "api",
+            "ChatController",
+            "ai",
+            "generateStream"
+          ],
+          "query": [
+            {
+              "key": "message",
+              "value": "今天是什么日子?"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "列出当前已加载的模型",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true,
+        "disabledSystemHeaders": {}
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer sk-lm-M3q3d2n1:YYzVwC7ac2pb6LdiTjKR",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"model\": \"google/gemma-3n-e4b\",\n    \"messages\": [\n        {\n            \"role\": \"system\",\n            \"content\": \"Always answer in rhymes. Today is Thursday\"\n        },\n        {\n            \"role\": \"user\",\n            \"content\": \"What day is it today?\"\n        }\n    ],\n    \"temperature\": 0.7,\n    \"max_tokens\": -1,\n    \"stream\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.20.10.3:1234/v1/models",
+          "protocol": "http",
+          "host": [
+            "172",
+            "20",
+            "10",
+            "3"
+          ],
+          "port": "1234",
+          "path": [
+            "v1",
+            "models"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "获取模型下载状态",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true,
+        "disabledSystemHeaders": {}
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer sk-lm-M3q3d2n1:YYzVwC7ac2pb6LdiTjKR",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.20.10.3:1234/api/v1/models/download/status/567575",
+          "protocol": "http",
+          "host": [
+            "172",
+            "20",
+            "10",
+            "3"
+          ],
+          "port": "1234",
+          "path": [
+            "api",
+            "v1",
+            "models",
+            "download",
+            "status",
+            "567575"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "基于引用的对话管理",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"model\": \"gemma-4-e4b-it\",\n    \"system_prompt\": \"中文回复.\",\n    \"input\": \"你好呀\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:1234/api/v1/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "1234",
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "聊天补全:向模型发送聊天历史以预测下一个助手响应",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer sk-lm-M3q3d2n1:YYzVwC7ac2pb6LdiTjKR",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"model\": \"openai_gpt-oss-20b_pruned_reap_10b\",\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"你好\"\n        }\n    ],\n    \"stream\": false,\n    \"max_tokens\": -1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.20.10.3:1234/v1/chat/completions",
+          "protocol": "http",
+          "host": [
+            "172",
+            "20",
+            "10",
+            "3"
+          ],
+          "port": "1234",
+          "path": [
+            "v1",
+            "chat",
+            "completions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "文本补全模式:给定一个提示，预测下一个token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer sk-lm-M3q3d2n1:YYzVwC7ac2pb6LdiTjKR",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"prompt\":  \"你好\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.20.10.3:1234/v1/completions",
+          "protocol": "http",
+          "host": [
+            "172",
+            "20",
+            "10",
+            "3"
+          ],
+          "port": "1234",
+          "path": [
+            "v1",
+            "completions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "文本嵌入:为给定的文本输入生成文本嵌入,接受字符串或字符串数组",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer sk-lm-M3q3d2n1:YYzVwC7ac2pb6LdiTjKR",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"model\": \"openai_gpt-oss-20b_pruned_reap_10b\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.20.10.3:1234/v1/embeddings",
+          "protocol": "http",
+          "host": [
+            "172",
+            "20",
+            "10",
+            "3"
+          ],
+          "port": "1234",
+          "path": [
+            "v1",
+            "embeddings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "文本嵌入:为给定的文本输入生成文本嵌入,接受字符串或字符串数组 Copy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer sk-lm-M3q3d2n1:YYzVwC7ac2pb6LdiTjKR",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"prompt\":  \"你好\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.20.10.3:1234/v1/completions",
+          "protocol": "http",
+          "host": [
+            "172",
+            "20",
+            "10",
+            "3"
+          ],
+          "port": "1234",
+          "path": [
+            "v1",
+            "completions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "加载带有选项的模型",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer sk-lm-M3q3d2n1:YYzVwC7ac2pb6LdiTjKR",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"model\": \"openai_gpt-oss-20b_pruned_reap_10b\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.20.10.3:1234/api/v1/models/load",
+          "protocol": "http",
+          "host": [
+            "172",
+            "20",
+            "10",
+            "3"
+          ],
+          "port": "1234",
+          "path": [
+            "api",
+            "v1",
+            "models",
+            "load"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "下载模型",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer sk-lm-M3q3d2n1:YYzVwC7ac2pb6LdiTjKR",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"model\": \"mistralai/mistral-7b-instruct-v0.3\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.20.10.3:1234/api/v1/models/download",
+          "protocol": "http",
+          "host": [
+            "172",
+            "20",
+            "10",
+            "3"
+          ],
+          "port": "1234",
+          "path": [
+            "api",
+            "v1",
+            "models",
+            "download"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "queryAllPg",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7878/ai/user/queryAllPg",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7878",
+          "path": [
+            "ai",
+            "user",
+            "queryAllPg"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "queryAllCk",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:7878/ai/user/queryAllCk",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7878",
+          "path": [
+            "ai",
+            "user",
+            "queryAllCk"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
