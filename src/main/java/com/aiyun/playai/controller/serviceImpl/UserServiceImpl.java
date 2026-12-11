@@ -21,4 +21,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
   public List<User> queryAllPg() {
     return queryAll();
   }
+
+  @DS("clickhouse")
+  public List<User> queryCk(User u) {
+    return baseMapper.queryByWhere(u);
+  }
+
+  public List<User> queryPg(User u) {
+    return baseMapper.queryByWhere(u);
+  }
 }

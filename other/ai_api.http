@@ -114,3 +114,22 @@ GET {{localPlayAiHost}}/ai/user/queryAllPg
 
 ### 13. queryAllCk
 GET {{localPlayAiHost}}/ai/user/queryAllCk
+
+### 14. queryPg
+POST {{localPlayAiHost}}/ai/user/queryPg
+Content-Type: application/json
+Accept: application/json
+
+{
+  "sex": "女"
+}
+
+### 15. queryCk
+POST {{localPlayAiHost}}/ai/user/queryCk
+Content-Type: application/json
+Accept: application/json
+
+{
+  "age": 18,
+  "sex": "男"
+}
