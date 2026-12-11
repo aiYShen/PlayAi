@@ -89,3 +89,22 @@ FROM default.orders_rep
 WHERE event_date = '2026-11-27'
 GROUP BY order_id
 ORDER BY order_id;
+
+CREATE TABLE IF NOT EXISTS user
+(
+    id          Int64 COMMENT '主键ID',
+    name        Nullable(String) DEFAULT NULL COMMENT '姓名',
+    card_num    Nullable(String) DEFAULT NULL COMMENT '证件号',
+    sex         Nullable(String) DEFAULT NULL COMMENT '性别',
+    age         Nullable(Int32)  DEFAULT NULL COMMENT '年龄',
+    address     Nullable(String) DEFAULT NULL COMMENT '地址',
+    birthday    Nullable(Date32) DEFAULT NULL COMMENT '出生日期',
+    phone       Nullable(String) DEFAULT NULL COMMENT '电话',
+    email       Nullable(String) DEFAULT NULL COMMENT '邮箱',
+    keywords    Nullable(String) DEFAULT NULL COMMENT '关键字',
+    profile     Nullable(String) DEFAULT NULL COMMENT 'json文件',
+    create_time DateTime64(6, 'UTC') DEFAULT now64(6) COMMENT '创建日期'
+)
+ENGINE = MergeTree()
+ORDER BY id
+COMMENT '用户信息表';
