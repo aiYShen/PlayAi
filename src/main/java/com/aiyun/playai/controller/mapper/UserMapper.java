@@ -15,5 +15,5 @@ public interface UserMapper extends BaseMapper<User> {
     queryWrapper.setEntity(u);
     return selectList(queryWrapper);
   }
-
+  
 }

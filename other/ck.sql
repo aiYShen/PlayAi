@@ -108,3 +108,7 @@ CREATE TABLE IF NOT EXISTS user
 ENGINE = MergeTree()
 ORDER BY id
 COMMENT '用户信息表';
+
+ALTER TABLE user
+MODIFY SETTING enable_block_number_column = 1, enable_block_offset_column = 1;
+
