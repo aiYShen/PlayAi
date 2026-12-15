@@ -56,6 +56,7 @@ spring:
         test-on-return: false
         pool-prepared-statements: true
         max-pool-prepared-statement-per-connection-size: 20
+        validation-query: SELECT 1
       datasource:
         pgsql:
           url: jdbc:postgresql://localhost:16543/postgres?currentSchema=public

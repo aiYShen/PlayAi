@@ -10,6 +10,5 @@ public interface UserService extends IService<User> {
   default List<User> queryAll() {
       return list();
   }
-
-
+  
 }

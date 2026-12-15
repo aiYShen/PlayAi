@@ -114,3 +114,124 @@ GET {{localPlayAiHost}}/ai/user/queryAllPg
 
 ### 13. queryAllCk
 GET {{localPlayAiHost}}/ai/user/queryAllCk
+
+### 14. queryPg
+POST {{localPlayAiHost}}/ai/user/queryPg
+Content-Type: application/json
+Accept: application/json
+
+{
+  "sex": "女"
+}
+
+### 15. queryCk
+POST {{localPlayAiHost}}/ai/user/queryCk
+Content-Type: application/json
+Accept: application/json
+
+{
+  "age": 18,
+  "sex": "男"
+}
+
+### 16. insertPg
+POST {{localPlayAiHost}}/ai/user/insertPg
+Content-Type: application/json
+Accept: application/json
+
+[
+  {
+    "id": 8,
+    "name": "女子",
+    "cardNum": "457342745345664345",
+    "sex": "女",
+    "age": "19",
+    "address": "华盛顿市中心",
+    "birthday": "2007-12-13",
+    "phone": "12312344321",
+    "email": "463723547@qq.com",
+    "keywords": "美女"
+  }
+]
+
+### 17. insertCk
+POST {{localPlayAiHost}}/ai/user/insertCk
+Content-Type: application/json
+Accept: application/json
+
+[
+  {
+    "id": 1,
+    "name": "女子",
+    "cardNum": "457342745345664345",
+    "sex": "女",
+    "age": "19",
+    "address": "华盛顿市中心",
+    "birthday": "2007-12-13",
+    "phone": "12312344321",
+    "email": "463723547@qq.com",
+    "keywords": "美女"
+  },
+  {
+    "id": 2,
+    "name": "男子",
+    "cardNum": "457342745345664346",
+    "sex": "男",
+    "age": "25",
+    "address": "伦敦市中心",
+    "birthday": "2001-10-13",
+    "phone": "12312344321",
+    "email": "463723547@qq.com",
+    "keywords": "帅哥"
+  }
+]
+
+### 18. updatePg
+POST {{localPlayAiHost}}/ai/user/updatePg
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "8",
+  "name": "女子",
+  "cardNum": "457342745345664345",
+  "sex": "女",
+  "age": "20"
+}
+
+### 19. updateCk
+POST {{localPlayAiHost}}/ai/user/updateCk
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "1",
+  "name": "女子",
+  "cardNum": "457342745345664345",
+  "sex": "女",
+  "age": "22"
+}
+
+### 20. deletePg
+POST {{localPlayAiHost}}/ai/user/deletePg
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "8",
+  "name": "女子",
+  "cardNum": "457342745345664345",
+  "sex": "女"
+}
+
+### 21. deleteCk
+POST {{localPlayAiHost}}/ai/user/deleteCk
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "1",
+  "name": "女子",
+  "cardNum": "457342745345664345",
+  "sex": "女"
+}

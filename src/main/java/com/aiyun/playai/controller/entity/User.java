@@ -15,7 +15,7 @@ public class User {
   /**
    * 主键，数据库自动生成
    */
-  @TableId(type = IdType.AUTO)
+  @TableId(type = IdType.INPUT)
   private Long id;
 
   /**
